@@ -1,0 +1,105 @@
+@import url('https://fonts.googleapis.com/css2?family=Jua&family=Montserrat:900&display=swap');
+
+/* [추가됨] 스크롤을 내릴 때 부드럽게 이동하도록 설정 */
+html {
+    scroll-behavior: smooth;
+}
+
+:root { 
+    --theme-purple: #a855f7; 
+    --theme-cyan: #22d3ee;
+    --dark-bg: #030305; 
+}
+
+body { 
+    background-color: var(--dark-bg); 
+    background-image: 
+        radial-gradient(circle at 15% 50%, rgba(168, 85, 247, 0.08), transparent 25%),
+        radial-gradient(circle at 85% 30%, rgba(34, 211, 238, 0.08), transparent 25%);
+    background-attachment: fixed;
+    color: #eaeaea; 
+    font-family: 'Jua', sans-serif; 
+    overflow-x: hidden; 
+}
+
+/* 글리치 타이틀 */
+.glitch-wrapper { position: relative; display: inline-block; animation: shake 0.5s infinite alternate; }
+.glitch-title { 
+    font-family: 'Montserrat', sans-serif; font-size: 50px; font-weight: 900; 
+    text-transform: uppercase; position: relative; color: white; display: inline-block;
+}
+@media (min-width: 768px) { .glitch-title { font-size: 80px; } }
+
+.glitch-title::before, .glitch-title::after {
+    content: attr(data-text); 
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%; opacity: 0.8; pointer-events: none;
+}
+.glitch-title::before { color: var(--theme-cyan); z-index: -1; animation: glitch 0.3s cubic-bezier(.25, .46, .45, .94) infinite; }
+.glitch-title::after { color: var(--theme-purple); z-index: -2; animation: glitch 0.3s cubic-bezier(.25, .46, .45, .94) reverse infinite; }
+
+@keyframes glitch {
+    0% { transform: translate(0); }
+    20% { transform: translate(-3px, 3px); }
+    40% { transform: translate(-3px, -3px); }
+    60% { transform: translate(3px, 3px); }
+    80% { transform: translate(3px, -3px); }
+    100% { transform: translate(0); }
+}
+@keyframes shake { 0% { transform: rotate(-1deg); } 100% { transform: rotate(1deg); } }
+
+/* 글래스모피즘 카드 UI */
+.glass-card {
+    background: rgba(20, 20, 25, 0.6);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+}
+
+.reason-card { 
+    transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1); 
+    display: flex;
+    flex-direction: column;
+    height: fit-content;
+}
+.reason-card:hover { 
+    transform: translateY(-5px); 
+    box-shadow: 0 15px 35px rgba(0,0,0,0.5), 0 0 20px rgba(168, 85, 247, 0.15); 
+    border-color: rgba(168, 85, 247, 0.3); 
+    background: rgba(30, 30, 38, 0.8);
+}
+
+/* 입력창 UI */
+input, textarea, select { 
+    background-color: rgba(10, 10, 15, 0.8); 
+    border: 1px solid rgba(255, 255, 255, 0.1); 
+    color: white; 
+    width: 100%; 
+    padding: 1rem 1.2rem; 
+    border-radius: 1rem; 
+    outline: none; 
+    transition: all 0.3s;
+    font-family: 'Jua', sans-serif;
+    letter-spacing: 0.5px;
+}
+input:focus, textarea:focus, select:focus { 
+    border-color: var(--theme-purple); 
+    box-shadow: 0 0 15px rgba(168, 85, 247, 0.2); 
+    background-color: rgba(15, 15, 20, 0.9);
+}
+
+/* 스크롤바 */
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: var(--dark-bg); }
+::-webkit-scrollbar-thumb { background: #333; border-radius: 10px; }
+::-webkit-scrollbar-thumb:hover { background: var(--theme-purple); }
+
+/* 첨부된 이미지 스타일 */
+.post-attached-image {
+    width: 100%;
+    max-height: 300px;
+    object-fit: cover;
+    border-radius: 0.75rem;
+    margin-bottom: 1rem;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}

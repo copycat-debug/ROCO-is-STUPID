@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ROCO IS STUPID</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="style.css">
+    <script type="module" src="script.js" defer></script>
+</head>
+<body class="antialiased">
+
+    <header class="w-full border-b border-white/10 bg-black/40 backdrop-blur-md sticky top-0 z-50">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <h1 id="logo-home-btn" class="text-xl font-bold text-white tracking-widest hidden cursor-pointer hover:opacity-70 transition" style="font-family: 'Montserrat', sans-serif;">ROCO IS STUPID</h1>
+            
+            <div class="flex items-center gap-6">
+                <nav id="main-nav" class="hidden flex gap-6 items-center">
+                    <button id="nav-home-btn" class="text-white font-bold text-base transition">메인페이지</button>
+                    <button id="nav-board-btn" class="text-zinc-500 font-bold text-base transition hover:text-white">게시판</button>
+                    <button id="nav-write-btn" class="text-zinc-500 font-bold text-base transition hover:text-white">기록하기</button>
+                    <button id="nav-admin-btn" class="hidden text-[#22d3ee] font-bold text-base transition hover:text-white">통계창</button>
+                </nav>
+
+                <div id="nav-divider" class="hidden w-px h-4 bg-white/20"></div>
+
+                <div id="user-status" class="hidden flex items-center gap-3 text-zinc-400 hover:text-white transition cursor-pointer" title="프로필 설정">
+                    <img id="nav-profile-img" src="" alt="내 프로필" class="w-8 h-8 rounded-full object-cover border border-[#a855f7] hidden">
+                    <span id="current-display-name" class="font-bold text-base"></span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-4 py-12 max-w-6xl min-h-[80vh] flex flex-col items-center">
+        <div id="auth-view" class="text-center w-full max-w-3xl mt-10">
+            <div class="glitch-wrapper mb-6"><h1 class="glitch-title" data-text="ROCO IS STUPID">ROCO IS STUPID</h1></div>
+            <p class="text-zinc-400 mb-10 text-xl tracking-wide">보관소 접근 권한이 필요합니다.</p>
+            <button id="google-login-btn" class="bg-white text-black font-bold py-4 px-10 rounded-full text-lg hover:bg-zinc-200 transition duration-300 shadow-[0_0_30px_rgba(255,255,255,0.15)] flex items-center justify-center gap-3 mx-auto">
+                <svg class="w-6 h-6" viewBox="0 0 24 24"><path fill="currentColor" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
+                Google 계정으로 계속하기
+            </button>
+        </div>
+
+        <div id="home-view" class="w-full hidden flex flex-col items-center mt-4">
+            <div class="min-h-[70vh] flex flex-col items-center justify-center text-center w-full max-w-3xl">
+                <div class="glitch-wrapper mb-8"><h1 class="glitch-title" style="font-size: 60px;" data-text="ROCO IS STUPID">ROCO IS STUPID</h1></div>
+                <p class="text-zinc-200 text-2xl mb-4 font-bold">기록 보관소에 오신 것을 환영합니다.</p>
+                <p class="text-zinc-500 text-lg mb-12">이곳에서 다양한 기록을 열람하고 자유롭게 생각을 나눌 수 있습니다.</p>
+                <div class="flex gap-4 mb-16">
+                    <button id="go-to-board-btn" class="relative group bg-transparent border-2 border-[#a855f7] text-[#a855f7] px-8 py-3 rounded-full text-lg font-bold hover:bg-[#a855f7] hover:text-white transition duration-300 shadow-[0_0_20px_rgba(168,85,247,0.2)]">
+                        게시판 보기
+                    </button>
+                    <button id="go-to-write-btn" class="bg-gradient-to-r from-[#a855f7] to-[#22d3ee] text-white px-8 py-3 rounded-full text-lg font-bold hover:opacity-90 transition duration-300 shadow-lg">
+                        글 작성하기
+                    </button>
+                </div>
+                
+                <div class="animate-bounce text-zinc-500 flex flex-col items-center opacity-70">
+                    <span class="text-sm mb-2 font-bold tracking-widest">SCROLL DOWN</span>
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path></svg>
+                </div>
+            </div>
+
+            <div class="w-full max-w-4xl mt-20 mb-32 px-4">
+                <div class="glass-card p-10 rounded-3xl relative overflow-hidden">
+                    <div class="absolute top-0 left-0 w-full h-1.5 bg-gradient-to-r from-[#a855f7] to-[#22d3ee]"></div>
+                    <h2 class="text-3xl font-bold text-white mb-8 text-center" style="font-family: 'Montserrat', sans-serif;">ABOUT THIS COMMUNITY</h2>
+                    <div class="space-y-6 text-lg text-zinc-300 leading-relaxed text-center break-keep">
+                        <p><strong class="text-white text-xl">로코 멍청이</strong> 커뮤니티는 로코의 멍청 지수를 체계적으로 연구하고 보존하기 위해 설립되었습니다.</p>
+                        <p>로코의 멍청함과 바보력의 대해 관련 없는 게시글을 올리면 본인의 멍청 지수가 올라갈겁니다.<br>누구나 편안하게 로코의 멍청함과 바보력을 공유할 수 있습니다.</p>
+                        <p class="text-[#a855f7] font-bold mt-6 text-xl">로코의 바보짓을 기록하고싶어하는 분들을 환영합니다.<br>당신만 알고있는 로코의 바보짓을 지금 바로 기록해보세요.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="write-view" class="w-full max-w-3xl hidden mt-4">
+            <div class="glass-card p-8 rounded-3xl relative">
+                <h2 class="text-2xl font-bold mb-6 text-white border-b border-white/10 pb-4">새로운 기록 작성</h2>
+                <div class="space-y-5">
+                    <input type="text" id="post-title" placeholder="제목을 입력하세요" class="text-xl">
+                    <textarea id="post-content" rows="6" placeholder="내용을 작성해주세요." class="text-lg resize-none"></textarea>
+                    
+                    <div class="flex flex-col gap-2">
+                        <label class="text-sm text-zinc-400 ml-1">이미지 첨부 (선택)</label>
+                        <input type="file" id="post-image-upload" accept="image/*" class="text-sm cursor-pointer file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-bold file:bg-[#a855f7] file:text-white hover:file:bg-[#9333ea] file:transition">
+                        <img id="post-image-preview" src="" class="hidden mt-4 max-h-48 rounded-xl object-contain border border-white/10">
+                    </div>
+
+                    <div class="flex justify-end pt-4 border-t border-white/10">
+                        <button id="create-post-btn" class="bg-gradient-to-r from-[#a855f7] to-[#22d3ee] text-white px-10 py-3 rounded-xl text-lg hover:opacity-90 transition duration-300 font-bold shadow-lg">기록 남기기</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="board-view" class="w-full hidden mt-4">
+            <div class="flex flex-col md:flex-row justify-between items-center mb-8 gap-6">
+                <div class="relative w-full md:w-2/3">
+                    <input type="text" id="search-input" placeholder="기록 검색 (제목, 내용)" class="w-full py-3.5 pl-12 pr-6 text-lg rounded-full shadow-inner backdrop-blur-sm border-white/5 bg-white/5 focus:bg-white/10 transition-all">
+                    <svg class="w-5 h-5 text-zinc-500 absolute left-5 top-1/2 transform -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+                </div>
+                
+                <div class="flex bg-white/5 p-1.5 rounded-full border border-white/10 w-fit backdrop-blur-md">
+                    <button data-sort="newest" class="sort-btn px-6 py-2 rounded-full text-sm font-bold transition-all bg-[#a855f7] text-white shadow-lg">최신순</button>
+                    <button data-sort="oldest" class="sort-btn px-6 py-2 rounded-full text-sm font-bold transition-all text-zinc-500 hover:text-white">오래된순</button>
+                    <button data-sort="popular" class="sort-btn px-6 py-2 rounded-full text-sm font-bold transition-all text-zinc-500 hover:text-white">인기순</button>
+                </div>
+            </div>
+
+            <div id="post-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 w-full pb-20 items-start"></div>
+        </div>
+
+        <div id="profile-view" class="w-full max-w-md hidden mt-10">
+            <div class="glass-card p-8 rounded-3xl relative overflow-hidden">
+                <div class="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-[#a855f7] to-[#22d3ee]"></div>
+                <h2 class="text-2xl font-bold mb-8 text-center text-white tracking-widest mt-2">프로필 설정</h2>
+                <form id="profile-form" class="space-y-6">
+                    <div class="flex flex-col items-center gap-4">
+                        <img id="edit-profile-preview" src="" alt="미리보기" class="w-32 h-32 rounded-full object-cover border-4 border-white/10 shadow-[0_0_20px_rgba(168,85,247,0.3)]">
+                        <label class="cursor-pointer bg-white/10 hover:bg-white/20 text-white px-6 py-2.5 rounded-full text-sm font-bold transition border border-white/10">
+                            사진 변경
+                            <input type="file" id="profile-upload" accept="image/*" class="hidden">
+                        </label>
+                    </div>
+                    <div>
+                        <label class="block text-zinc-400 text-sm mb-2 ml-1">닉네임</label>
+                        <input type="text" id="edit-nickname" class="w-full text-lg">
+                    </div>
+                    <div class="pt-4">
+                        <button type="submit" class="w-full bg-gradient-to-r from-[#a855f7] to-[#9333ea] text-white py-4 rounded-xl text-lg font-bold hover:opacity-90 transition shadow-lg">저장하기</button>
+                    </div>
+                </form>
+
+                <div class="mt-8 pt-6 border-t border-white/10 flex justify-center">
+                    <button id="nav-logout-btn" class="flex items-center gap-2 text-red-400 hover:text-red-300 hover:bg-red-500/10 px-6 py-2 rounded-full transition font-bold text-sm border border-transparent hover:border-red-500/30">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"></path></svg>
+                        로그아웃
+                    </button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+</body>
+</html>
